@@ -464,3 +464,12 @@ APP_CMD="./gradlew bootRun" \
 ```
 
 이미 `backend` 세션이 있으면 새로 만들지 않고 기존 세션으로 이동합니다. tmux 안에서 실행하면 `attach` 대신 `switch-client`를 사용하므로 중첩 tmux 경고가 나지 않습니다.
+
+기존 `backend` 세션이 이미 있으면 레이아웃이 바뀌지 않습니다. 기존 세션을 지우고 위 레이아웃으로 다시 만들고 싶을 때만 아래처럼 실행합니다.
+
+```bash
+RESET_SESSION=1 \
+/Users/hong-yeonghwan/Desktop/tmux\ \&\ neovim/scripts/backend-session.sh
+```
+
+주의: `RESET_SESSION=1`은 기존 `backend` tmux 세션을 종료합니다. 그 안에서 실행 중이던 서버, 로그, 편집 중인 작업도 같이 닫힙니다.

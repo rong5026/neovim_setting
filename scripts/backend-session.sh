@@ -10,14 +10,24 @@ APP_CMD="${APP_CMD:-}"
 LOG_CMD="${LOG_CMD:-}"
 DB_CMD="${DB_CMD:-}"
 EC2_CMD="${EC2_CMD:-}"
+RESET_SESSION="${RESET_SESSION:-0}"
 
 if tmux has-session -t "$SESSION_NAME" 2>/dev/null; then
-  if [ -n "${TMUX:-}" ]; then
-    tmux switch-client -t "$SESSION_NAME"
+  if [ "$RESET_SESSION" = "1" ]; then
+    tmux kill-session -t "$SESSION_NAME"
   else
-    tmux attach-session -t "$SESSION_NAME"
+    echo "tmux session '$SESSION_NAME' already exists."
+    echo "Opening the existing session without changing its layout."
+    echo "To recreate the backend layout, run:"
+    echo "  RESET_SESSION=1 SESSION_NAME=$SESSION_NAME $0"
+
+    if [ -n "${TMUX:-}" ]; then
+      tmux switch-client -t "$SESSION_NAME"
+    else
+      tmux attach-session -t "$SESSION_NAME"
+    fi
+    exit 0
   fi
-  exit 0
 fi
 
 tmux new-session -d -s "$SESSION_NAME" -n code -c "$PROJECT_DIR"
