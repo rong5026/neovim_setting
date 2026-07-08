@@ -24,8 +24,8 @@ backup_if_needed() {
 backup_if_needed "$HOME/.tmux.conf" "$ROOT_DIR/tmux.conf"
 backup_if_needed "$HOME/.config/nvim" "$ROOT_DIR/nvim"
 
-ln -s "$ROOT_DIR/tmux.conf" "$HOME/.tmux.conf"
-ln -s "$ROOT_DIR/nvim" "$HOME/.config/nvim"
+ln -sfn "$ROOT_DIR/tmux.conf" "$HOME/.tmux.conf"
+ln -sfn "$ROOT_DIR/nvim" "$HOME/.config/nvim"
 
 if [ ! -d "$HOME/.tmux/plugins/tpm" ]; then
   git clone https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
