@@ -411,3 +411,56 @@ tmux new -s backend
 ```
 
 첫 window에서 `Ctrl-a |`, `Ctrl-a -`로 pane을 나누고, 필요하면 `Ctrl-a c`로 Docker/EC2/Git용 window를 추가합니다.
+
+### 백엔드 레이아웃 자동 생성
+
+매번 손으로 나누기 귀찮으면 이 저장소의 스크립트를 프로젝트 루트에서 실행하면 됩니다.
+
+```bash
+/Users/hong-yeonghwan/Desktop/tmux\ \&\ neovim/scripts/backend-session.sh
+```
+
+그러면 현재 폴더를 기준으로 아래 tmux 세션이 만들어집니다.
+
+```text
+backend
+├── code
+│   ├── nvim
+│   ├── server
+│   └── logs
+├── docker-db
+│   ├── docker ps
+│   └── db shell
+├── ec2
+│   └── ssh
+└── git
+    └── lazygit 또는 git status
+```
+
+Spring Boot 실행과 로그 tail까지 자동으로 하고 싶으면 환경변수로 명령을 넘깁니다.
+
+```bash
+APP_CMD="./gradlew bootRun" \
+LOG_CMD="tail -f logs/app.log" \
+/Users/hong-yeonghwan/Desktop/tmux\ \&\ neovim/scripts/backend-session.sh
+```
+
+DB나 EC2도 자동으로 열 수 있습니다.
+
+```bash
+APP_CMD="./gradlew bootRun" \
+LOG_CMD="tail -f logs/app.log" \
+DB_CMD="redis-cli" \
+EC2_CMD="ssh ubuntu@your-ec2-host" \
+/Users/hong-yeonghwan/Desktop/tmux\ \&\ neovim/scripts/backend-session.sh
+```
+
+다른 이름의 세션을 만들고 싶으면 `SESSION_NAME`을 바꿉니다.
+
+```bash
+SESSION_NAME=order-api \
+APP_CMD="./gradlew bootRun" \
+/Users/hong-yeonghwan/Desktop/tmux\ \&\ neovim/scripts/backend-session.sh
+```
+
+이미 `backend` 세션이 있으면 새로 만들지 않고 기존 세션으로 이동합니다. tmux 안에서 실행하면 `attach` 대신 `switch-client`를 사용하므로 중첩 tmux 경고가 나지 않습니다.
